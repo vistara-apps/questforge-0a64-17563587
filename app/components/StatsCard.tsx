@@ -1,7 +1,6 @@
-
 "use client";
 
-import { TrendingUp, Users, Gift, Target } from "lucide-react";
+import { TrendingUp, Users, Gift, Target, ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 interface StatsCardProps {
   title: string;
@@ -12,7 +11,7 @@ interface StatsCardProps {
 
 export function StatsCard({ title, value, icon, trend }: StatsCardProps) {
   const getIcon = () => {
-    const iconClass = "w-6 h-6 text-accent";
+    const iconClass = "w-10 h-10 p-2 rounded-lg bg-primary/10 text-primary";
     switch (icon) {
       case 'trending':
         return <TrendingUp className={iconClass} />;
@@ -25,14 +24,24 @@ export function StatsCard({ title, value, icon, trend }: StatsCardProps) {
     }
   };
 
+  // Determine if trend is positive or negative
+  const isTrendPositive = trend?.includes('+');
+
   return (
-    <div className="card">
-      <div className="flex items-center justify-between">
+    <div className="card card-hover">
+      <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-muted mb-1">{title}</p>
+          <p className="text-small text-muted mb-xs">{title}</p>
           <p className="text-2xl font-bold text-text">{value}</p>
           {trend && (
-            <p className="text-sm text-success mt-1">{trend}</p>
+            <p className={`text-xs flex items-center mt-xs ${isTrendPositive ? 'text-success' : 'text-error'}`}>
+              {isTrendPositive ? (
+                <ArrowUpRight className="w-3 h-3 mr-1" />
+              ) : (
+                <ArrowDownRight className="w-3 h-3 mr-1" />
+              )}
+              {trend}
+            </p>
           )}
         </div>
         {getIcon()}

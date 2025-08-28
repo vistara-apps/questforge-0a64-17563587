@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -69,11 +68,23 @@ export function useMissions() {
   const completedMissions = missions.filter(m => m.status === 'Completed');
 
   const createMission = (missionData: Partial<Mission>) => {
-    const newMission: Mission = {
+    // Create a base mission object with default values
+    const baseDefaults = {
       missionId: Date.now().toString(),
       streamerId: "current-user",
-      ...missionData as Mission,
+      startTimestamp: Date.now(),
+      endTimestamp: Date.now() + 604800000, // 7 days from now
+      status: "Active",
+      participants: 0,
+      maxParticipants: 100,
     };
+    
+    // Merge the base defaults with provided mission data
+    const newMission: Mission = {
+      ...baseDefaults,
+      ...missionData,
+    } as Mission;
+    
     setMissions(prev => [newMission, ...prev]);
   };
 
