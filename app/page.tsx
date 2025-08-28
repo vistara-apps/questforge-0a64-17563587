@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -106,12 +105,15 @@ export default function App() {
       {/* Header */}
       <header className="flex justify-between items-center mb-lg">
         <div className="flex items-center gap-md">
-          <div className="w-8 h-8 bg-gradient-to-br from-accent to-primary rounded-lg flex items-center justify-center">
-            <Target className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 bg-gradient-to-br from-accent to-primary rounded-lg flex items-center justify-center shadow-glow">
+            <Target className="w-6 h-6 text-white" />
           </div>
           <div>
             <h1 className="text-display text-text">QuestForge</h1>
-            <p className="text-sm text-muted">Forge Your Path</p>
+            <p className="text-small text-muted flex items-center">
+              <Zap className="w-3 h-3 mr-1 text-accent" />
+              Forge Your Path
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-sm">
@@ -136,26 +138,27 @@ export default function App() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex bg-surface rounded-lg p-1 mb-lg">
+      <div className="flex bg-surface rounded-lg p-1 mb-lg shadow-card">
         <button
           onClick={() => setActiveTab('missions')}
-          className={`flex-1 px-md py-sm rounded-md text-sm font-medium transition-all ${
+          className={`flex-1 px-md py-sm rounded-md text-sm font-medium transition-all flex items-center justify-center gap-sm ${
             activeTab === 'missions'
               ? 'bg-accent text-white shadow-card'
-              : 'text-muted hover:text-text'
+              : 'text-muted hover:text-text hover:bg-surface-hover'
           }`}
         >
+          <Target className="w-4 h-4" />
           Missions
         </button>
         <button
           onClick={() => setActiveTab('leaderboard')}
-          className={`flex-1 px-md py-sm rounded-md text-sm font-medium transition-all ${
+          className={`flex-1 px-md py-sm rounded-md text-sm font-medium transition-all flex items-center justify-center gap-sm ${
             activeTab === 'leaderboard'
               ? 'bg-accent text-white shadow-card'
-              : 'text-muted hover:text-text'
+              : 'text-muted hover:text-text hover:bg-surface-hover'
           }`}
         >
-          <Trophy className="w-4 h-4 inline mr-1" />
+          <Trophy className="w-4 h-4" />
           Leaderboard
         </button>
       </div>
@@ -163,19 +166,51 @@ export default function App() {
       {/* Create Mission Button */}
       <button
         onClick={() => setShowCreateForm(true)}
-        className="btn-primary w-full mb-lg flex items-center justify-center gap-sm"
+        className="btn-accent w-full mb-lg flex items-center justify-center gap-sm shadow-glow"
       >
         <Plus className="w-4 h-4" />
-        Create Mission
+        Create New Mission
       </button>
 
       {/* Content */}
       {activeTab === 'missions' && (
         <div className="space-y-lg">
           {missionsLoading ? (
-            <div className="text-center py-xl">
-              <div className="animate-spin w-8 h-8 border-2 border-accent border-t-transparent rounded-full mx-auto mb-md"></div>
-              <p className="text-muted">Loading missions...</p>
+            <div className="space-y-md">
+              {[1, 2].map((i) => (
+                <div key={i} className="card animate-pulse">
+                  <div className="flex items-start justify-between mb-md">
+                    <div className="flex-1">
+                      <div className="skeleton w-24 h-5 mb-sm"></div>
+                      <div className="skeleton w-3/4 h-7 mb-xs"></div>
+                      <div className="skeleton w-full h-4"></div>
+                      <div className="skeleton w-2/3 h-4 mt-xs"></div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-md mb-md">
+                    <div className="flex flex-col">
+                      <div className="skeleton w-12 h-3 mb-xs"></div>
+                      <div className="skeleton w-16 h-5"></div>
+                    </div>
+                    <div className="flex flex-col">
+                      <div className="skeleton w-12 h-3 mb-xs"></div>
+                      <div className="skeleton w-16 h-5"></div>
+                    </div>
+                    <div className="flex flex-col">
+                      <div className="skeleton w-12 h-3 mb-xs"></div>
+                      <div className="skeleton w-16 h-5"></div>
+                    </div>
+                  </div>
+                  
+                  <div className="skeleton w-full h-2 mb-xs rounded-full"></div>
+                  
+                  <div className="flex gap-sm mt-lg">
+                    <div className="skeleton w-3/4 h-10 rounded-md"></div>
+                    <div className="skeleton w-1/4 h-10 rounded-md"></div>
+                  </div>
+                </div>
+              ))}
             </div>
           ) : (
             <>
@@ -217,10 +252,19 @@ export default function App() {
               )}
 
               {missions.length === 0 && (
-                <div className="text-center py-xl">
-                  <Target className="w-12 h-12 text-muted mx-auto mb-md" />
-                  <p className="text-muted">No missions available</p>
-                  <p className="text-sm text-muted">Create your first mission to get started!</p>
+                <div className="text-center py-xl bg-surface rounded-lg border border-border p-lg">
+                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-md">
+                    <Target className="w-8 h-8 text-primary" />
+                  </div>
+                  <h3 className="text-title mb-xs">No Missions Available</h3>
+                  <p className="text-small text-muted mb-lg max-w-sm mx-auto">Create your first mission to start engaging with your community!</p>
+                  <button 
+                    onClick={() => setShowCreateForm(true)}
+                    className="btn-accent inline-flex items-center gap-sm"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Create First Mission
+                  </button>
                 </div>
               )}
             </>
@@ -231,9 +275,26 @@ export default function App() {
       {activeTab === 'leaderboard' && (
         <div className="space-y-md">
           {leaderboardLoading ? (
-            <div className="text-center py-xl">
-              <div className="animate-spin w-8 h-8 border-2 border-accent border-t-transparent rounded-full mx-auto mb-md"></div>
-              <p className="text-muted">Loading leaderboard...</p>
+            <div className="space-y-md">
+              <div className="flex items-center gap-sm mb-md">
+                <div className="skeleton w-5 h-5 rounded-full"></div>
+                <div className="skeleton w-40 h-6 rounded"></div>
+              </div>
+              
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="leaderboard-entry animate-pulse">
+                  <div className="flex items-center gap-md w-full">
+                    <div className="skeleton w-8 h-8 rounded-full"></div>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <div className="skeleton w-32 h-5 rounded"></div>
+                        <div className="skeleton w-12 h-4 rounded"></div>
+                      </div>
+                      <div className="skeleton w-full h-1.5 mt-xs rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           ) : (
             <>
@@ -254,13 +315,15 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="mt-2xl pt-lg flex justify-center border-t border-border">
+      <footer className="mt-2xl pt-lg flex flex-col items-center border-t border-border">
         <button
-          className="btn-secondary text-xs"
+          className="btn-outline text-xs flex items-center gap-sm mb-sm"
           onClick={() => openUrl("https://base.org/builders/minikit")}
         >
+          <img src="https://base.org/favicon.ico" alt="Base" className="w-4 h-4" />
           Built on Base with MiniKit
         </button>
+        <p className="text-xs text-muted">© 2025 QuestForge. All rights reserved.</p>
       </footer>
     </div>
   );
