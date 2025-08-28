@@ -1,0 +1,14 @@
+{
+  "name": "QuestForge",
+  "description": "QuestForge is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://0a64c7f5-d723-4a61-9079-c9ee2a839a89.vistara.dev",
+  "properties": {
+    "app": {
+      "name": "QuestForge",
+      "description": "QuestForge is a Base Mini App built with Zara.",
+      "url": "https://0a64c7f5-d723-4a61-9079-c9ee2a839a89.vistara.dev",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}
